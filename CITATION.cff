@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results."
+title: "Lean proofs for Determinant quotients of critical groups and moments on Cayley graphs"
+authors:
+  - given-names: New
+    family-names: Kingbol
+repository-code: "https://github.com/NewKingbol/determinant-quotients-of-critical-groups"
+preferred-citation:
+  type: unpublished
+  title: "Determinant quotients of critical groups and moments on Cayley graphs"
+  authors:
+    - given-names: New
+      family-names: Kingbol
+  year: 2026
+  notes: "Preprint"
+  url: "https://github.com/NewKingbol/determinant-quotients-of-critical-groups/blob/main/paper/determinant-quotients-of-critical-groups.pdf"

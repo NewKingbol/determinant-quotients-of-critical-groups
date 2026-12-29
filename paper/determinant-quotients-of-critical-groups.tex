@@ -1,0 +1,850 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[inner=30mm,outer=30mm,top=28mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,booktabs,tikz}
+\usepackage[hidelinks,pdfauthor={New Kingbol},pdftitle={Determinant quotients of critical groups and moments on Cayley graphs}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[CE]{\small\textsc{New Kingbol}}
+\fancyhead[CO]{\small\textsc{Determinant quotients of critical groups}}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.2pt}
+\linespread{1.045}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\head}[1]{\par\medskip\phantomsection\addcontentsline{toc}{section}{#1}\begin{center}\normalsize\bfseries #1\end{center}\nobreak}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\aug}{\operatorname{aug}}
+\newcommand{\Ker}{\mathcal D}
+\newcommand{\lin}{\widehat G}
+\newcommand{\Zp}{\ZZ_{(p)}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Determinant quotients of critical groups\\[3pt]
+and moments on Cayley graphs\par}
+\vspace{9pt}
+{\large\textsc{New Kingbol}\par}
+\end{center}
+\begin{list}{}{\setlength{\leftmargin}{1.6em}\setlength{\rightmargin}{1.6em}}
+\item\small\noindent\textbf{Abstract.}\enspace
+For a faithful complex representation of determinant one we give
+a divisor of the order of the kernel of the Benkart--Klivans--Reiner
+determinant map. It depends only on the abelianization. The proof
+uses the action of linear characters on irreducible characters and
+a quadratic coefficient on its free orbits. For abelian Cayley graphs
+we obtain a divisibility for each invariant factor of the critical
+group. We also determine the least number of translation-invariant
+relations that permit a section of the first moment map.
+\end{list}
+
+\head{1. The determinant quotient}
+Let $G$ be a finite group, $V$ a faithful complex representation of $G$
+with trivial determinant, and $B=\lin=\operatorname{Hom}(G,\mathbb C^\times)$.
+Benkart, Klivans and Reiner \cite[Theorem 6.2]{bkr} constructed an
+epimorphism from the critical group of $V$ to $B$. Write
+\begin{equation}\label{sequence}
+ 0\longrightarrow\Ker\longrightarrow K(V)
+ \xrightarrow{\ \det\ } B\longrightarrow 0 .
+\end{equation}
+They ask when this map is an isomorphism \cite[Question 6.11]{bkr}
+and settle the case of abelian $G$ in Proposition 6.19 of the same paper.
+Write $B_p$ for the Sylow $p$-subgroup of $B$ and $C_m$ for a cyclic
+group of order $m$.
+
+\begin{thm}\label{main}
+Put $\epsilon=2$ if $B_2\simeq C_2\times C_2$ and $\epsilon=1$ otherwise.
+Then
+\begin{equation}\label{bound}
+             \frac{|B|}{\epsilon\exp B}\ \mid\ |\Ker|.
+\end{equation}
+Consequently, if the determinant is an isomorphism, then $G_{\rm ab}$
+is cyclic or is the product of $C_2\times C_2$ with a cyclic group
+of odd order.
+\end{thm}
+
+The factor $\epsilon$ is necessary. The natural representation of the
+quaternion group $Q_8$ in $\mathrm{SL}_2(\mathbb C)$ has
+$B=C_2\times C_2$ and $\Ker=0$ by \cite[Theorem 6.13]{bkr}.
+In particular the conclusion concerns the group structure of the
+abelianization even when $G$ is nonabelian.
+
+The proof of Theorem~\ref{main} uses two actions of linear
+characters. Their action on the critical group counts elements
+in a single determinant fibre. Their action on the irreducible
+characters of $G$ controls the stabilizers in this count. The
+connection is a coefficient of degree two in a modular group
+algebra. A second use of quadratic coefficients, on restriction to
+cyclic groups, gives an independent bound in Proposition~\ref{cyclic}.
+
+For abelian groups we keep track of the individual invariant factors.
+If $d_{i+1}\mid d_i$ are those of a balanced Cayley graph's vertex
+group and $k_{i+1}\mid k_i$ those of its critical group, then
+$d_i d_{i+1}\mid k_i$. Theorem~\ref{blocks} gives the corresponding
+statement for several relations. Its proof uses exterior products of
+relations with different annihilators. Theorem~\ref{sharp} determines
+exactly how many relations are needed for a split moment quotient.
+
+
+\newpage
+\head{2. The representation ring and the action by twisting}
+Let $R=R_{\mathbb C}(G)$, let $J$ be the kernel of dimension on $R$,
+and put $L=[V]-(\dim V)1$. We use the presentation
+\begin{equation}\label{rep}
+                     K(V)=J/LR .
+\end{equation}
+Indeed, multiplication by $-L$ in the irreducible basis is the transpose
+of the extended McKay--Cartan matrix in the row convention of \cite{bkr}.
+Projection along the trivial character identifies $R/\ZZ1$ with $J$,
+and the image of multiplication already lies in $J$. This also explains
+the sign convention in \eqref{rep}.
+
+As a class function $L$ vanishes precisely at the identity. A finite
+order matrix has all eigenvalues on the unit circle, and their sum
+can equal the dimension only if the matrix is the identity. Faithfulness
+now gives the assertion. Thus $LR$ has full rank in $J$ and
+\begin{equation}\label{ann}
+                  \operatorname{Ann}_R L=\ZZ\reg_G.
+\end{equation}
+Here $\reg_G$ is the regular character. A virtual character supported
+at the identity is a multiple of $\reg_G$, with multiplier its inner
+product with the trivial character. The determinant on virtual
+representations is written multiplicatively. The identity
+\[
+ \det(UW)=(\det U)^{\dim W}(\det W)^{\dim U}
+\]
+shows that it kills $LR$ and $J^2$. Surjectivity follows from the
+classes of $\chi-1$ for $\chi\in B$.
+
+Fix $p$. We work over $\Zp$, the rationals with denominator prime to $p$.
+Brackets $[\,\cdot\,]_p$ denote classes in $K(V)_p$. For $\chi\in B_p$
+write $x_\chi=\chi-1$ and put
+\begin{equation}\label{fix}
+ F_\chi=\{\eta\in B_p:[x_\chi x_\eta]_p=0\}.
+\end{equation}
+This is the stabilizer of $[x_\chi]_p$ under multiplication by $B_p$.
+For $\eta,\theta\in B_p$ the difference between
+$[x_\chi x_\eta]_p$ and $[x_\chi x_\theta]_p$ is
+$[\theta x_\chi x_{\eta\theta^{-1}}]_p$. The orbit, translated by
+$-[x_\chi]_p$, therefore gives
+\begin{equation}\label{orbit}
+                    |\Ker_p|\ \ge\ [B_p:F_\chi].
+\end{equation}
+
+The estimates on $F_\chi$ below use only subgroups of $B_p$.
+Twisting by such a subgroup permutes the irreducible characters.
+The orbit of $1$ is free, and products $x_\chi x_\eta$ are supported
+there. The question is which quadratic coefficients a multiple of $L$
+can have on this orbit.
+
+
+\head{3. Restrictions of orbit coefficients}
+Fix $H\le B_p$. Choose an irreducible representative $\rho$ in each
+$H$-orbit, using $1$ for its own orbit. Write $d_\rho=\dim\rho$,
+$S_\rho=\{h\in H:h\rho=\rho\}$, and let
+$w_\rho\in\Zp[H/S_\rho]$ record the coefficients of $w$ on this orbit.
+For a subgroup $S$ put $N_S=\sum_{s\in S}s$.
+
+\begin{lem}\label{weights}
+We have $|S_\rho|\mid d_\rho^2$.
+If $Lw=x_\alpha x_\beta$ with $\alpha,\beta\in H$ and
+$u\in\{\alpha,\beta\}$, put $C=\langle u\rangle$ and $S=S_\rho$.
+Then $c_u=(\dim w)|C|/|G|\in\Zp$, and projection to $H/SC$ gives
+\begin{equation}\label{rest}
+ \overline{w_\rho}=\frac{c_u d_\rho}{|S\cap C|}\,N_{H/SC},
+ \qquad
+ \aug(w_\rho)=\frac{c_u d_\rho |H|}{|S|\,|C|}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Let $T=\bigcap_{h\in H}\ker h$. The characters of $G/T$ are exactly
+$H$ by finite abelian duality. On restriction to $T$ the constituents
+of $\rho$ form one conjugacy orbit with a common multiplicity $e$,
+since the sum of the isotypic spaces in any orbit is $G$-stable.
+If there are $f$ constituents of degree $b$, then $d_\rho=efb$.
+By Frobenius reciprocity,
+\[
+ e^2 f=\langle\rho|_T,\rho|_T\rangle_T
+       =\sum_{h\in H}\langle\rho,h\rho\rangle_G=|S|.
+\]
+This proves the divisibility.
+
+On $U=\ker u$, the function $w$ vanishes off the identity by
+$Lw=x_\alpha x_\beta$ and faithfulness. Hence
+$w|_U=c_u\reg_U$, with $c_u\in\Zp$ by taking the trivial coefficient.
+For $h\in H$ we obtain
+\[
+ c_u d_\rho=\langle w|_U,(h\rho)|_U\rangle_U
+           =\sum_{v\in C}\langle w,vh\rho\rangle_G .
+\]
+Each coefficient on the indicated coset occurs $|S\cap C|$ times.
+Summing the resulting formula gives \eqref{rest}.
+\end{proof}
+
+Restriction of representations induces maps on critical groups,
+studied by Agarwal and Gaetz \cite{ag}. Here the restriction is
+applied to the multiplier $w$ itself, before passing to a critical
+group. This retains the individual orbit coefficients in \eqref{rest}.
+For the rest of the orbit calculation reduce coefficients modulo $p$.
+Write $\mathfrak a$ for the augmentation ideal of $\FF_p[H]$ and use
+the same letter for its image in a quotient group algebra. A free orbit
+has $S_\rho=1$. Every other orbit has $p\mid d_\rho$.
+
+
+\head{4. A quadratic coefficient on the free orbits}
+For a basis $u_i$ of cyclic factors of orders $q_i$ the group algebra
+over $\FF_p$ is the truncated polynomial ring in $t_i=u_i-1$ with
+$t_i^{q_i}=0$. The norm of a cyclic subgroup of order $b$ generated
+by $v$ is $(v-1)^{b-1}$. Thus for $S$ with cyclic factors of orders
+$b_j>1$,
+\begin{equation}\label{norm}
+                  N_S\in\mathfrak a^{\sum_j(b_j-1)}.
+\end{equation}
+This inclusion holds even when $S$ is not a direct summand.
+
+Let $T$ now denote either $\FF_p[H]$ or the truncated polynomial
+ring obtained by setting some $t_i$ equal to zero. Write $\sigma$ for
+this specialization and $\lambda$ for extraction of one fixed monomial
+of total degree two in $T$. For $a\in R\otimes\FF_p$ define
+\begin{equation}\label{phi}
+ \Phi(a)=\sum_{\rho\ {\rm free}}d_\rho\,\lambda(\sigma a_\rho).
+\end{equation}
+
+\begin{lem}\label{cancel}
+Suppose $\sigma w_\rho$ has no terms of degree less than two for each
+free orbit. For each nonfree orbit, let $\widetilde w_\rho$ be any lift
+of $w_\rho$ to $\FF_p[H]$. If $\sigma(N_{S_\rho}\widetilde w_\rho)$
+has no terms of degree less than three on every such orbit, then
+$\Phi(Lw)=0$.
+\end{lem}
+
+\begin{proof}
+Write $A_{\tau\rho}$ for the coefficients of $L\rho$ on a free orbit
+$\tau$. For $s\in S_\rho$, $sA_{\tau\rho}=A_{\tau\rho}$, so that
+$A_{\tau\rho}$ is a multiple of $N_{S_\rho}$ by constancy on cosets.
+The contribution from each nonfree source orbit therefore vanishes.
+The product of a norm with a lift is independent of the lift.
+
+For a free source $\rho$ only the constant term of
+$\sigma A_{\tau\rho}$ contributes to the coefficient of degree two.
+Its weighted sum is
+\[
+ \sum_{\tau\ {\rm free}}d_\tau\aug(A_{\tau\rho})
+       =\dim(L\rho)=0\quad\text{in }\FF_p ,
+\]
+since the omitted dimensions are multiples of $p$. Multiplication by
+$\lambda(\sigma w_\rho)$ and summation over $\rho$ prove the claim.
+\end{proof}
+
+We apply the lemma when the proposed value of $Lw$ has
+coefficient one on the orbit of $1$ and zero on every other orbit.
+The following three cases specify the coefficient and verify the
+two hypotheses separately.
+
+
+\head{5. Two cyclic factors}
+Throughout this section $H=\langle\chi\rangle\times\langle\psi\rangle$
+with orders $q\ge t>1$, both powers of $p$. Write $x=\chi-1$ and
+$y=\psi-1$.
+
+\begin{prop}\label{two}
+If $t\ge3$, then $\psi\notin F_\chi$.
+If $q\ge3$, then $\chi\psi\notin F_\chi$.
+\end{prop}
+
+\begin{proof}
+For the first assertion suppose $Lw=xy$ over $\Zp$. Take $\sigma$
+to be the identity and extract $xy$. On a free orbit, \eqref{rest}
+with $u=\chi$ gives a multiple of $y^{t-1}$ on setting $x=0$.
+With $u=\psi$ it gives a multiple of $x^{q-1}$ on setting $y=0$.
+Hence the constant and both linear terms vanish.
+
+For a nontrivial stabilizer $S=S_\rho$, \eqref{norm} suffices unless
+$|S|=2,3$ or $S\simeq C_2^2$. For $|S|=2$ or $3$ the second
+formula in \eqref{rest} with $u=\chi$ gives zero augmentation
+modulo $p$, since $|S|\mid t$ and $p\mid d_\rho$.
+For $S\simeq C_2^2$ the same holds since $4\mid t$.
+In the case $|S|=2$ both $q,t$ are at least four, so every involution
+of $H$ is a square. Thus $N_S\in\mathfrak a^2$ also in this case.
+The product in Lemma~\ref{cancel} has degree at least three, which
+contradicts $\Phi(xy)=1$.
+
+For the second assertion suppose $Lw=x(\chi\psi-1)$. Set $y=0$
+and extract $x^2$. On a free orbit the two projections in
+\eqref{rest} set $\chi=1$ and $\chi=\psi^{-1}$, respectively.
+The two multipliers $c_u$ agree because both elements have order $q$.
+In each projection the quotient is generated by $\psi$ of order $t$.
+Thus the projected polynomials are identical multiples of $y^{t-1}$.
+Writing $w_\rho=a+bx+cy\bmod\mathfrak a^2$, we find $a=0$
+and $c=-b+c$, so $b=0$. This also covers $t=2$.
+
+On a nonfree orbit $N_S$ specializes to zero if projection to
+$\langle\chi\rangle$ has nontrivial kernel on $S$. Otherwise its
+image is the norm of the subgroup of order $|S|$, namely
+$x^{q-q/|S|}$. This exponent is at least three except for
+$(q,|S|)=(3,3)$ or $(4,2)$. In both cases $|S|\mid t$, and
+\eqref{rest} gives zero augmentation as above. Lemma~\ref{cancel}
+contradicts $\Phi(x(\chi\psi-1))=1$.
+\end{proof}
+
+
+\head{6. Three factors at the prime two}
+\begin{prop}\label{three}
+Let $p=2$ and let $H=\langle\chi\rangle\times\langle\psi\rangle
+\times\langle\theta\rangle$ have factor orders $q,2,2$, where $q\ge2$.
+Then $F_\chi$ cannot contain both $\psi$ and $\theta$.
+\end{prop}
+
+\begin{proof}
+Suppose it does. Write $x=\chi-1$, $y=\psi-1$, $z=\theta-1$.
+Take $Lw=xy$ over $\ZZ_{(2)}$. Use all three variables and extract
+$xy$. On a free orbit, setting $x=0$ gives a multiple of $yz$,
+while setting $y=0$ gives a multiple of $x^{q-1}z$. Thus all terms
+of degree less than two vanish.
+
+On a nonfree orbit with $S=S_\rho$, if $|S|\ge 4$, \eqref{norm} suffices except for $S\simeq C_2^2$.
+In this case $\aug(w_\rho)=c_\chi d_\rho$ is even by \eqref{rest}.
+It remains to consider $|S|=2$. The required product has degree at least three
+if $w_\rho\in\mathfrak a^2$ in $\FF_2[H/S]$.
+
+If $S$ lies in $\langle\chi\rangle$ or $\langle\psi\rangle$, use
+\eqref{rest} with that character. When $S\subseteq\langle\chi\rangle$
+the projection modulo $\chi$ has degree at least two, but a linear
+term along $\chi$ could remain if $q>2$. In that event $N_S=x^{q/2}$
+already has degree at least two and the augmentation of $w_\rho$ is
+zero, which suffices. When $S$ equals either factor of order two
+under consideration, the projection is the identity on $H/S$ and
+the quotient norm $N_{H/S}$ has degree at least two.
+
+Otherwise the two intersections in \eqref{rest} are trivial.
+Both projections vanish since $2\mid d_\rho$. The linear part
+therefore lies in the intersection of the spans of $x$ and $y$
+in $\mathfrak a/\mathfrak a^2$ of $\FF_2[H/S]$. This intersection
+vanishes unless $q=2$ and $S=\langle\chi\psi\rangle$:
+for $q>2$ the $\chi$-component of every involution is a square.
+
+In the exceptional case choose $w_1,w_2$ with
+$Lw_1=x(\psi\theta-1)$ and $Lw_2=x(\theta-1)$. For each of these
+pairs the two directions modulo $S$ are independent. Their orbit
+coefficients lie in $\mathfrak a^2$ by the preceding argument.
+Since $w-w_1+\psi w_2$ is a multiple of $\reg_G$ by \eqref{ann},
+the same follows for $w_\rho$: every coefficient of $\reg_G$ on
+this orbit is even. Lemma~\ref{cancel} now contradicts $\Phi(xy)=1$.
+\end{proof}
+
+
+\head{7. An exponent bound from integral lifting}
+The case of an elementary abelian $2$-group requires one further
+fact. We state it for any prime.
+
+\begin{lem}\label{lift}
+Let $H\le B_p$, and let $n$ be a power of $p$ annihilating
+$[h-1]_p$ for all $h\in H$. Then
+\begin{equation}\label{exp}
+                         |H|/\exp H\mid n^2 .
+\end{equation}
+In particular this holds for $n=\exp(K(V)_p)$.
+\end{lem}
+
+\begin{proof}
+In $R\otimes\QQ$ choose $z$ with
+\[
+             Lz=n\,1-\frac{n}{|G|}\reg_G .
+\]
+This is possible by the full rank assertion following \eqref{rep}.
+For each $h\in H$ there is a $w_h\in R\otimes\Zp$ with
+$Lw_h=n(h-1)$. Hence
+\[
+               (h-1)z=w_h+a_h\reg_G,\qquad a_h\in\QQ .
+\]
+The residue of $a_h$ modulo $\Zp$ is unique since the trivial
+coefficient of $\reg_G$ is one. As $h\reg_G=\reg_G$, the rule
+$h\mapsto a_h+\Zp$ is a homomorphism. Its image is cyclic of
+order dividing $\exp H$, since it is a finite subgroup of
+$\QQ/\Zp$. Its kernel $H'$ thus has order divisible by $|H|/\exp H$.
+
+The irreducible coefficients of $z$ are congruent modulo $\Zp$
+within each $H'$-orbit. Subtracting a constant on each orbit yields
+$z'\in R\otimes\Zp$ such that $z-z'$ is $H'$-invariant. It follows
+that $Lz'-n\,1$ is $H'$-invariant. Its dimension is $-n$.
+
+If $|H'|=p^a$ and an orbit has stabilizer of order $p^b$, the orbit
+sum has dimension $p^{a-b}d_\rho$. Lemma~\ref{weights} gives
+$p^{\lceil b/2\rceil}\mid d_\rho$, so every such dimension is a
+multiple of $p^{\lceil a/2\rceil}$. Therefore $p^a\mid n^2$.
+\end{proof}
+
+For example, if $B_2$ is elementary abelian of rank at least four,
+some class $[h-1]_2$ has order greater than two. This deduction uses
+the action on all irreducible characters, including the nonfree
+orbits which were discarded in \eqref{phi}.
+
+
+\newpage
+\head{8. Proof of Theorem \ref{main}}
+Fix $p$ with $B_p\ne1$ and write
+$B_p=\langle\chi\rangle\times D$ with $q=\ord(\chi)=\exp B_p$.
+Set $F=F_\chi$ and $E=F\cap D$. For odd $p$, Proposition~\ref{two}
+applied to $\chi$ and any nonidentity $\psi\in E$ gives a
+contradiction. Thus $E=1$ and $|F|\le q$. By \eqref{orbit},
+$|\Ker_p|\ge |D|$.
+
+Let $p=2$. Proposition~\ref{two} excludes elements of order at
+least four in $E$, and Proposition~\ref{three} excludes two
+independent involutions there. Hence $|E|\le2$. If $q\ge4$ and
+$|E|=2$, the projection of $F$ to $\langle\chi\rangle$ is proper.
+Indeed, a lift $\chi\delta$ of $\chi$ in $F$ could be multiplied by
+the nonidentity element of $E$ to ensure $\delta\in D$ is nonidentity.
+The second part of Proposition~\ref{two} then excludes $\chi\delta$.
+It follows that $|F|\le q$ for $q\ge4$.
+
+Suppose finally $B_2$ is elementary abelian of rank $r$. The cases
+$r=1,2$ require only $|\Ker_2|\ge1$. For $r\ge3$ suppose that
+$|\Ker_2|<2^{r-1}$. Every nonidentity $\chi$ can be used as the
+first generator. Since $|F_\chi|\le4$ and $|\Ker_2|$ is a power of
+two, \eqref{orbit} gives
+\begin{equation}\label{planes}
+                 |F_\chi|=4\qquad(\chi\ne1).
+\end{equation}
+Every such plane contains $\chi$. Otherwise a basis of the plane
+together with $\chi$ contradicts Proposition~\ref{three}. Therefore
+$[x_\chi^2]_2=0$, and $x_\chi^2=-2x_\chi$ gives $2[x_\chi]_2=0$.
+Lemma~\ref{lift} implies $2^{r-1}\mid 4$, leaving only $r=3$.
+
+For distinct nonidentity $\chi,\psi$ with $\psi\in F_\chi$, symmetry
+gives $\chi\in F_\psi$. Both planes then equal
+$\langle\chi,\psi\rangle$. Thus the nonzero vectors are partitioned
+into triples, which is impossible for seven vectors. This proves
+$|\Ker_2|\ge2^{r-1}$ for $r\ge3$.
+
+All the local inequalities are between powers of the same prime,
+so they give the divisibility \eqref{bound}. If $\Ker=0$, each
+$B_p$ is cyclic except possibly $B_2\simeq C_2^2$. Finite abelian
+duality gives the assertion for $G_{\rm ab}$.\hfill$\square$
+
+For a noncyclic finite $p$-group with $p$ odd the determinant can
+never be an isomorphism. Indeed, a cyclic abelianization would give a
+cyclic Frattini quotient and hence a cyclic group.
+
+
+\head{9. First moments on a finite abelian group}
+Let $A$ be a finite abelian group, written additively, and set
+$R_A=\ZZ[A]$, with basis $X^a$ for $a\in A$. Let $I$ be the
+augmentation ideal. The moment
+\[
+       M:I\longrightarrow A,\qquad
+        \sum b_a X^a\longmapsto\sum b_a a
+\]
+identifies $I/I^2$ with $A$. Indeed, $M$ kills products in $I^2$,
+and $a\mapsto X^a-1\bmod I^2$ gives the inverse homomorphism.
+For $s\ge1$ and $L_1,\ldots,L_s\in I$ put
+\begin{equation}\label{mom}
+ K=I/\sum_{\ell=1}^s R_A L_\ell,\qquad
+ C=A/\langle M(L_1),\ldots,M(L_s)\rangle .
+\end{equation}
+The moment induces a surjection $\mu:K\to C$, since
+$M(fL_\ell)=\aug(f)M(L_\ell)$. It identifies $K/IK$ with $C$.
+Call the relations balanced if $M(L_\ell)=0$ for every $\ell$.
+
+For a connected undirected Cayley multigraph take $s=1$ and
+$L=\sum_a w_a(X^a-1)$, with $w_a=w_{-a}$ the jump multiplicities.
+Its translates are the negatives of the Laplacian columns. Thus
+$K$ is the critical group and $C=A/\langle\sum_a w_a a\rangle$.
+The jump sum has order dividing two. In particular $C=A$ for odd
+$|A|$. An unpaired jump of order two must be included in the sum.
+In the balanced case the representation of the dual group with
+these weights has determinant one, and \eqref{sequence} is the
+moment quotient. This is the abelian McKay description of \cite{bkr}.
+
+Write $d_i$ for the invariant factors of $C$, ordered by
+$d_{i+1}\mid d_i$, and similarly $k_i$ for $K$ if finite.
+Pad both lists by ones.
+
+\begin{thm}\label{blocks}
+If $K$ is finite, then for every $i\ge1$
+\begin{equation}\label{block}
+            d_i d_{i+1}\cdots d_{i+s}
+                  \ \mid\ k_i k_{i+1}\cdots k_{i+s-1}.
+\end{equation}
+For a single relation this says $d_i d_{i+1}\mid k_i$.
+\end{thm}
+
+In particular $|C|^2/d_1$ divides $|K|$ for one relation.
+The abelian case includes $C_2^2$ without the loss of a factor two.
+For graphs this gives a divisor of the number of spanning trees
+by the matrix-tree theorem. See \cite{gao} for Cayley graphs of
+$\FF_2^r$ and \cite{kata} for Fitting ideals over group rings.
+
+
+\head{10. Minors with different annihilators}
+For a positive integer $h$ use the identification
+$e_h:(\QQ/\ZZ)[h]\to\ZZ/h\ZZ$ given by $e_h(b/h)=b\bmod h$.
+
+\begin{lem}\label{minor}
+Put $t=s+1$. Let $x_j\in K$ satisfy $h_j x_j=0$ with $h_j>0$
+for $1\le j\le t$, and let $\lambda_i:C\to\QQ/\ZZ$ be $t$
+characters. Choose integers $u_{ij}$ lifting
+$e_{h_j}(\lambda_i(\mu x_j))$. Then
+\begin{equation}\label{mixed}
+                \gcd(h_1,\ldots,h_t)\mid\det(u_{ij}).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Put $m=\gcd_j h_j$ and assume $m>1$. The quotient $A\to C$
+induces a map of group rings, carrying the original relations to
+balanced ones. It preserves the moments in $C$ and every equation
+$h_jx_j=0$ on passing to the quotient by the new relations.
+Thus we may take $A=C$ with balanced relations.
+
+Write $C=\bigoplus_{i=1}^r C_{n_i}$ and use the presentation
+\[
+ P=\ZZ[X_1,\ldots,X_r],\quad F_i=X_i^{n_i}-1,\quad
+             R_C=P/(F_1,\ldots,F_r).
+\]
+For any polynomial $D$ lifting an element of the augmentation
+ideal, $\partial_iD(\mathbf1)$ modulo $n_i$ is the $i$th coordinate
+of its moment. Choose lifts of the $L_\ell$ with all first derivatives
+zero at $\mathbf1$: balance allows us to subtract the corresponding
+integer multiples of $F_i$. Choose lifts $D_j$ representing $x_j$.
+There are polynomials $f_{\ell j},a_{ij}$ such that
+\begin{equation}\label{eq}
+      h_jD_j=\sum_{i=1}^r F_i a_{ij}+\sum_{\ell=1}^s L_\ell f_{\ell j}.
+\end{equation}
+Differentiating at $\mathbf1$ gives
+\begin{equation}\label{der}
+             h_j\partial_i D_j(\mathbf1)=n_i a_{ij}(\mathbf1).
+\end{equation}
+For the coordinate characters $c\mapsto c_i/n_i$ we may therefore
+use $a_{ij}(\mathbf1)$ as the required lifts. All characters are
+integral combinations of these. Since $m\mid h_j$, it suffices by
+multilinearity to show that every $t$-row minor of
+$(a_{ij}(\mathbf1))$ vanishes modulo $m$.
+
+
+Work in $S=(\ZZ/m\ZZ)[X_1,\ldots,X_r]$. Consider the Koszul complex
+on the list $(F_1,\ldots,F_r,L_1,\ldots,L_s)$. This is the exterior
+algebra on one degree-one generator for each entry, with differential
+sending a generator to its entry and extended by the graded Leibniz
+rule. Each column $(a_{ij},f_{\ell j})$ in \eqref{eq} is a cycle of
+degree one in this complex.
+
+We recall why homology vanishes in degrees greater than $s$.
+On adjoining an entry $b$ to a list with complex $D$, the old
+complex embeds into the new one with quotient a shift of $D$ by
+one degree. The connecting map in homology is multiplication by
+$b$ up to sign, as follows by differentiating a wedge with the new
+generator. If $D$ has homology only in degree zero and $b$ acts
+injectively there, the enlarged complex again has homology only
+in degree zero. Each $F_i$ satisfies this condition in succession:
+it is monic in a fresh variable, even over a coefficient ring with
+zero divisors. This proves the assertion for the period relations
+alone; see also \cite{stacks}. Each further entry can raise the
+largest possible homology degree by at most one, by the same exact
+sequence.
+
+The exterior product of the $t=s+1$ columns is a cycle by the
+Leibniz rule, hence a boundary. At $\mathbf1$ every entry of the
+list vanishes, so every coefficient of every boundary evaluates
+to zero. The coefficients on wedges of period generators are the
+required minors.
+\end{proof}
+
+\head{11. Elimination for a single relation}
+For $s=1$ one can see the divisibility before evaluation. Keep two
+chosen variables and set all others equal to one. In the bivariate
+polynomial ring over $\ZZ/m\ZZ$, with $U=X^a-1$, $V=Y^b-1$,
+write the two reduced identities as
+\[
+                   Lf=UA+VB,\qquad Lg=UC+VD .
+\]
+The signs of the two multipliers can be chosen as displayed. Then
+\[
+        V(Df-Bg)=U(Ag-Cf),\qquad
+        U(AD-BC)=L(Df-Bg).
+\]
+Since $V$ is regular modulo $U$, the first equality gives
+$Df-Bg=Uw$. Cancelling the monic $U$ in the second yields
+\begin{equation}\label{elementary}
+                            AD-BC=Lw .
+\end{equation}
+The minor vanishes at $(1,1)$. This calculation never divides by $L$;
+it works over every commutative coefficient ring.
+
+
+\head{12. From minors to invariant factors}
+\begin{proof}[Proof of Theorem \ref{blocks}]
+Surjectivity gives $d_j\mid k_j$ for every $j$. Indeed, for any prime
+$p$ and $a\ge1$ the dimension of $p^{a-1}C/p^aC$ counts the factors
+of $C$ divisible by $p^a$, and the corresponding layer of $K$ maps
+onto it. Fix a prime $p$. If $p\nmid d_{i+s}$, the termwise
+divisibilities suffice for the $p$-part of \eqref{block}.
+
+Suppose $p\mid d_{i+s}$. Use generators of the cyclic summands of
+$K$ as columns and the first $i+s$ coordinates of $C$ as rows of
+the matrix of $\mu$. Modulo $p$ this matrix has full row rank.
+Deleting the first $i-1$ columns leaves rank at least $s+1$.
+Choose a square submatrix $U$ of size $s+1$ with determinant prime
+to $p$. Let its row and column indices, in increasing order, be
+$r_a$ and $c_b$.
+
+\begin{center}\begin{minipage}{0.94\linewidth}\centering
+\begin{tikzpicture}[x=0.83cm,y=0.58cm,font=\small]
+\fill[black!10] (0,0) rectangle (2,4);
+\draw[thin] (0,0) rectangle (9,4);
+\draw (2,0)--(2,4);
+\foreach \x in {3,5,8} \draw[gray,densely dashed] (\x,0)--(\x,4);
+\foreach \y in {0.5,2.5,3.5} {
+ \draw[gray,densely dashed] (2,\y)--(9,\y);
+ \foreach \x in {3,5,8} \fill (\x,\y) circle (2.2pt);
+}
+\node[above] at (1,4) {$i-1$};
+\node[above] at (3,4) {$c_1$};
+\node[above] at (5,4) {$c_2$};
+\node[above] at (8,4) {$c_3$};
+\node[left] at (0,3.5) {$r_1$};
+\node[left] at (0,2.5) {$r_2$};
+\node[left] at (0,0.5) {$r_3$};
+\draw (9.25,0)--(9.45,0)--(9.45,4)--(9.25,4);
+\node[right] at (9.45,2) {$i+s$};
+\end{tikzpicture}
+
+\small\textsc{Figure 1.} Selection of a unit minor for $i=2$, $s=2$.
+The dots mark the entries of the selected submatrix.
+\end{minipage}
+\end{center}
+
+Set $h_b=k_{c_b}$. For the coordinate characters on the chosen
+rows, Lemma~\ref{minor} applies to the integer matrix
+\[
+      \diag(d_{r_a}^{-1})\,U\,\diag(h_b).
+\]
+Its entries are integral since each column is killed by $h_b$ in
+$C$. The gcd of the $h_b$ is $h_{s+1}$. Taking determinants and
+cancelling this factor gives
+\[
+     \prod_{a=1}^{s+1}d_{r_a}\ \mid\
+             (\det U)\prod_{b=1}^s k_{c_b}.
+\]
+Since $r_a\le i+a-1$ and $c_b\ge i+b-1$, taking $p$-parts proves
+\eqref{block} at $p$. This completes the proof.
+\end{proof}
+
+
+\head{13. The minimum number of relations}
+Let $\nu(A)$ denote the least number of generators of a finite
+abelian group $A$. For a homomorphism $\mu$ we mean by a section
+a homomorphism of abelian groups $\delta$ with $\mu\delta=1$.
+
+\begin{thm}\label{sharp}
+For the quotient \eqref{mom}, finite or infinite, one has
+\begin{equation}\label{rank}
+             \dim_{\FF_p}\mu(K[p])\le s \qquad\text{for every prime }p .
+\end{equation}
+Every subgroup of $C$ over which $\mu$ has a section is generated by
+at most $s$ elements. For a prescribed nonzero $A$ the least number
+of balanced relations giving a finite $K$ and a section over $A$ is
+$\nu(A)$. This minimum is attained even if each relation must be a
+Laplacian of a connected undirected Cayley multigraph.
+\end{thm}
+
+\begin{proof}
+Coordinate characters followed by $e_p$ embed $C[p]$ in a vector
+space over $\FF_p$. With all $h_j=p$, Lemma~\ref{minor} makes
+every minor of size $s+1$ vanish, giving \eqref{rank}. A section on
+a subgroup lifts its $p$-torsion to $K[p]$. Taking the maximum over
+$p$ proves the generator bound and hence the lower bound for
+balanced relations.
+
+Write $A=\bigoplus_{i=1}^r C_{n_i}$ in invariant factors with
+$r=\nu(A)$. Let $X_i$ denote the corresponding generators in the
+group ring. Take the $r$ relations
+\begin{equation}\label{axes}
+      L_i=X_i+X_i^{-1}-2=X_i^{-1}(X_i-1)^2 .
+\end{equation}
+Modulo their ideal the elements $t_i=X_i-1$ have square zero,
+so $(1+t_i)^{n_i}=1$ gives $n_i t_i=0$. The classes of $t_i$
+therefore define a section. The nonconstant squarefree monomials
+in the $t_i$ generate $K$ additively and each is torsion, so $K$
+is finite.
+
+Replace $L_1$ by the sum of all the relations and then add this
+new first relation to every other one. These operations preserve
+the ideal and balance. Each resulting list of jumps contains all
+the coordinate generators, hence gives a connected multigraph.
+A generator of order two in \eqref{axes} contributes a pair of
+parallel edges.
+\end{proof}
+
+For a single relation a section thus forces $C$ to be cyclic.
+Even with a cyclic target the section can fail; the odd circulant
+case is considered in \cite{circ}.
+
+
+\newpage
+\head{14. Two examples of the moment map}
+For a connected balanced Cayley graph on $C_m\times C_n$ the exponent of the
+critical group is divisible by $mn$, because $d_1=\operatorname{lcm}(m,n)$
+and $d_2=\gcd(m,n)$. More generally, on $C_m^r$ with $r\ge2$ the
+first $r-1$ invariant factors are divisible by $m^2$.
+
+The complete graph on a noncyclic abelian group $A$ of odd order
+$N$ has balanced jumps and critical group $C_N^{N-2}$. Indeed, for
+$S_A=\sum_{a\in A}X^a$ its relation is $S_A-N$. Subtracting the
+relation at zero from its translates gives $N(X^a-1)=0$. The
+relation at zero is the sum of the $N-1$ generators $X^a-1$ for
+$a\ne0$, leaving $N-2$ independent generators of order $N$.
+Thus the exponent assertion for two cyclic factors is sharp.
+
+Now let $A=C_p^r$ with $p$ odd and $r\ge2$. For the complete graph
+the $p$-torsion is contained in $pK$, so its moment image is zero.
+We exhibit a simple connected graph on the same group for which the
+dimension in \eqref{rank} is one.
+
+Fix a coordinate generator $e$ and delete the two jumps $\pm e$.
+The remaining jumps generate $A$: if $f$ is a second coordinate
+generator then $e=(e+f)-f$. Put $X=X^e$ temporarily and $t=X-1$.
+The relation is $L=S_A-p^r-X^{-1}t^2$. As $S_A t=0$,
+\[
+  Lt^{p-2}=-p^r t^{p-2}-X^{-1}t^p,
+  \qquad
+  t^p=-\sum_{j=1}^{p-1}\binom pj t^j .
+\]
+Consequently the following is an integral element of $I$:
+\begin{equation}\label{example}
+ D=\frac{Lt^{p-2}}{p}
+   =-p^{r-1}t^{p-2}
+        + X^{-1}\sum_{j=1}^{p-1}\frac{\binom pj}{p}t^j .
+\end{equation}
+Its class lies in $K[p]$. The first term has zero moment because
+$r\ge2$. Only the term $j=1$ in the sum can contribute modulo $I^2$,
+and its moment is $e$. Thus $\mu(K[p])=\langle e\rangle$ by
+Theorem~\ref{sharp}. Changing just one inverse pair changes the
+image from zero to a line while the obstruction to a section over
+$A$ persists.
+
+
+\head{15. A second bound by cyclic restriction}
+Return to an arbitrary $G$ as in Theorem~\ref{main}.
+Cyclic restrictions of representations give a further test which
+depends on the exponent $M$ of $G$. Write
+$G_{\rm ab}=\bigoplus_{i=1}^r C_{d_i}$ with $d_{i+1}\mid d_i$,
+$d_i>1$. For $1\le i\le j\le r$ put
+\[
+                   b_{ij}=\frac{d_i d_j}{\gcd(M,d_i d_j)} .
+\]
+\begin{prop}\label{cyclic}
+For the kernel in \eqref{sequence} one has
+\begin{equation}\label{qbound}
+             \prod_{\substack{1\le i\le j\le r\\(i,j)\ne(1,1)}}
+                         b_{ij}\ \mid\ |\Ker|.
+\end{equation}
+In particular, if $G$ has exponent $p$ prime and $r\ge1$, then
+$p^{r(r+1)/2-1}\mid|\Ker|$.
+\end{prop}
+
+\begin{proof}
+The case $r=0$ is immediate. Assume $r>0$. For each $g\in G$ pull a virtual representation back
+along $C_M\to G$ sending a generator to $g$. In
+$R(C_M)=\ZZ[t]/((1+t)^M-1)$ take $1+t$ to be the character
+sending the generator to $\exp(2\pi i/M)$. A virtual representation
+$D$ of dimension zero and trivial determinant pulls back into
+$(t^2)$ by the moment description. Take a representative divisible
+by $t^2$ and let $Q_g(D)$ be its quadratic coefficient modulo $M$.
+Two such representatives differ by a multiple of $(1+t)^M-1$
+whose multiplier has constant term zero. Hence $Q_g$ is well
+defined, including for even $M$.
+
+The joint map $Q=(Q_g)_g$ is additive and $Q(Lw)=(\dim w)Q(L)$.
+Its image on $\ker(\det:J\to B)$, modulo $\langle Q(L)\rangle$,
+is a quotient of $\Ker$. Choose $\chi_i(a)=\exp(2\pi i a_i/d_i)$ on the abelianization.
+The vector $Q(x_{\chi_i}x_{\chi_j})$ has value
+\[
+                   \frac{M^2}{d_i d_j}\,a_i a_j\bmod M
+\]
+at $g$ of image $(a_i)_i$. It has order $b_{ij}$. These vectors
+generate a direct sum: evaluation at each basis vector isolates
+the diagonal, then evaluation at sums of two different basis vectors
+isolates the cross terms. Their subgroup has exponent $b_{11}$,
+since $b_{ij}\mid b_{11}$. Its intersection with the cyclic group
+$\langle Q(L)\rangle$ has order dividing $b_{11}$. This proves
+\eqref{qbound}.
+\end{proof}
+
+
+\head{16. Scope of the bounds}
+If $G$ is a noncyclic group of prime exponent $p$, the quotient
+$G_{\rm ab}$ is elementary abelian of rank $r\ge2$. Proposition
+\ref{cyclic} gives $p^{r+r(r+1)/2-1}\mid |K(V)|$.
+For example the group of upper unitriangular $3$ by $3$ matrices
+over $\FF_p$, for odd $p$, has exponent $p$ and abelianization
+$C_p^2$. Indeed, a strictly upper triangular matrix $T$ has $T^3=0$,
+and the commutators generate exactly the upper right entry. Every
+faithful determinant-one representation of this group therefore has
+critical group order divisible by $p^4$.
+
+In contrast, if $M$ is a multiple of $d_1^2$, every factor of
+\eqref{qbound} is one. Theorem~\ref{main} still applies. The bounds
+leave the isomorphism problem of \cite[Question 6.11]{bkr} open in
+general for the two types of abelianization in Theorem~\ref{main}.
+Theorem~\ref{blocks} uses the full abelian group ring; the example
+of $Q_8$ rules out its unrestricted extension to representation rings.
+
+\medskip
+{\small\noindent\textbf{Formal verification.}
+The accompanying Lean file proves the weighted column cancellation
+in Lemma~\ref{cancel} given the coefficient hypotheses, the regularity
+and elimination statements of Section~11, and the two-column
+determinant cancellation of Section~12. The representation-theoretic
+hypotheses, the higher minors and the main theorems are proved in
+the text.\par}
+\smallskip
+{\small\noindent\textbf{AI assistance.}
+OpenAI Codex (model \texttt{gpt-6.3-astra}) assisted with the proofs,
+the manuscript and the Lean formalization.\par}
+
+\begin{thebibliography}{6}
+\small
+\bibitem{ag}
+A. Agarwal and C. Gaetz,
+\href{https://doi.org/10.5802/alco.70}{Differential posets and restriction in critical groups},
+\textit{Algebr. Comb.} \textbf{2} (2019), 1311--1327.
+\bibitem{bkr}
+G. Benkart, C. Klivans and V. Reiner,
+\href{https://doi.org/10.1007/s00209-017-2034-5}{Chip firing on Dynkin diagrams and McKay quivers},
+\textit{Math. Z.} \textbf{290} (2018), 615--648.
+Numbering follows \href{https://arxiv.org/abs/1601.06849v2}{arXiv:1601.06849v2}.
+\bibitem{gao}
+J. Gao, J. Marx-Kuo, V. McDonald and C. H. Yuen,
+\href{https://doi.org/10.1080/00927872.2024.2347582}{Sandpile groups of Cayley graphs of $\FF_2^r$},
+\textit{Comm. Algebra} \textbf{52} (2024), 4459--4479.
+\bibitem{kata}
+T. Kataoka,
+\href{https://doi.org/10.5802/alco.355}{Fitting ideals of Jacobian groups of graphs},
+\textit{Algebr. Comb.} \textbf{7} (2024), 597--625.
+\bibitem{circ}
+N. Kingbol,
+\href{https://github.com/NewKingbol/critical-groups-of-odd-circulants}{Splitting the first moment map on critical groups of odd circulant graphs},
+preprint, 2026.
+\bibitem{stacks}
+The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/062D}{Koszul regular sequences},
+\textit{The Stacks Project}, Tag 062D.
+\end{thebibliography}
+\end{document}
